@@ -1,0 +1,8 @@
+What packet does a server normally send in response to a SYN? 
+A SYN-ACK (Synchronize-Acknowledge) packet.
+
+Explain why a SYN Flood crashes a server.
+When the server sends the SYN-ACK, it allocates memory to store the connection details while waiting for the final ACK from the client. Since the attacker uses spoofed IPs and never sends the final ACK, these connections remain in a "Half-Open" state. This fills up the server's limited connection queue (backlog), causing it to drop legitimate incoming connections.
+
+Name one defense technique against SYN Floods.
+SYN Cookies allow the server to handle incoming connections without allocating memory until the final step of the handshake. Instead of saving the connection request in a queue (which attackers try to fill), the server mathematically encodes the connection details into the "Sequence Number" of its reply (the cookie). If the client is legitimate, it returns this number in the final ACK, allowing the server to reconstruct the connection data only after verification, thus preventing memory exhaustion.

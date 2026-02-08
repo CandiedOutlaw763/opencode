@@ -1,0 +1,5 @@
+Which OSI Layer does ping operate on? Layer 3 (Network Layer)
+
+Which OSI Layer does DNS operate on? Layer 7 (Application Layer)
+
+What Protocol is shown for the ping request? ICMP
